@@ -1,0 +1,555 @@
+{
+	"info": {
+		"_postman_id": "9f20fc0e-a61a-4144-9443-5ca09bdec21f",
+		"name": "Practice-1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9560374",
+		"_collection_link": "https://test99-4497.postman.co/workspace/Practice~3140fe1c-1226-4b46-8cb4-7062c2724ac4/collection/9560374-9f20fc0e-a61a-4144-9443-5ca09bdec21f?action=share&source=collection_link&creator=9560374"
+	},
+	"item": [
+		{
+			"name": "Get User",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.variables.set(\"page\",\"1\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let jsonData = pm.response.json();\r",
+							"var idd = pm.response.json().data[4].id;\r",
+							"var id = jsonData.data[4].id;\r",
+							"var p = jsonData.total;\r",
+							"var e = jsonData.data[5].email;\r",
+							"// console.log(id);\r",
+							"console.log(idd);\r",
+							"console.log(e);\r",
+							"pm.collectionVariables.set(\"uid\", id);\r",
+							"pm.variables.set(\"dd\", id);\r",
+							"pm.globals.set(\"idd\", p);\r",
+							"\r",
+							"pm.test(\"data array length\" ,function(){ pm.expect(jsonData.data.length).to.eql(6); }\r",
+							"\r",
+							"\r",
+							"\r",
+							")\r",
+							"\r",
+							"pm.test(\"json array data\", function() {\r",
+							"    pm.expect(jsonData.data[3]).to.have.property(\"email\",\"eve.holt@reqres.in\")\r",
+							"});\r",
+							"\r",
+							"pm.test(\"json ID data\", function() {\r",
+							"    pm.expect(jsonData.data[3]).to.have.property(\"id\",4)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"check page count\",function () {\r",
+							"pm.expect(jsonData.total_pages).to.eql(2);\r",
+							"\r",
+							"\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"check support data \", function(){\r",
+							"\r",
+							"pm.expect(jsonData.support.text).to.contain(\"endless\");\r",
+							"\r",
+							"\r",
+							"\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Status is 200 or 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"    pm.response.to.have.status(200);\r",
+							"    pm.response.to.have.header(\"Connection\",\"keep-alive\");\r",
+							"    \r",
+							"});\r",
+							"\r",
+							"pm.test(\"Session cookie has correct value\", function () {\r",
+							"\r",
+							"    pm.expect(pm.cookies).exist;\r",
+							"    pm.expect(pm.cookies.get(\"session_id\")).to.eql(\"\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\" cookie Exist\", function () {\r",
+							"\r",
+							"   pm.expect(pm.cookies).exist;\r",
+							"       \r",
+							"});\r",
+							"\r",
+							"pm.test(\" response time \", function () {\r",
+							"\r",
+							"   pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+							"   \r",
+							"});\r",
+							"\r",
+							"pm.test(\"response array exists\" , function(){\r",
+							"\r",
+							"//pm.expect(jsonData.data).to.exist;\r",
+							"//pm.expect(jsonData.data.length).to.eql(6);\r",
+							"pm.expect(jsonData.data.length).to.be.above(5);\r",
+							"\r",
+							"})\r",
+							"\r",
+							"const schema = {\r",
+							" \r",
+							"  \r",
+							"};\r",
+							"\r",
+							"pm.test(\"Schema is valid\", function () {\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "key",
+							"value": "key",
+							"type": "string"
+						},
+						{
+							"key": "value",
+							"value": "{{x-api-key}}",
+							"type": "string"
+						},
+						{
+							"key": "in",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{Base}}/users?page={{page}}",
+					"host": [
+						"{{Base}}"
+					],
+					"path": [
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "{{page}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let word = pm.variables.replaceIn(\"{{$randomWord}}\").substring(0, 5);\r",
+							"let mail = pm.variables.replaceIn(\"{{$randomEmail}}\");\r",
+							"let dd = Math.random();\r",
+							"pm.variables.set(\"word\",word);\r",
+							"pm.environment.set(\"word\",word);\r",
+							"console.log(word);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);})\r",
+							"\r",
+							"pm.test(\"check job title\", function() {\r",
+							"  pm.response.to.have.jsonBody(\"job\",\"TESTER\");\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"check status line\", function(){\r",
+							"    \r",
+							"    pm.expect(pm.response.status).to.eql(\"OK\");\r",
+							"   \r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "key",
+							"value": "x-api-key",
+							"type": "string"
+						},
+						{
+							"key": "value",
+							"value": "{{x-api-key}}",
+							"type": "string"
+						},
+						{
+							"key": "in",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\" : \"{{word}}\",\r\n    \"job\": \"{{JOB}}\",\r\n    \"updatedAt\": \"2025-09-12T04:15:23.125Z\"    \r\n\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{Base}}/users/{{uid}}",
+					"host": [
+						"{{Base}}"
+					],
+					"path": [
+						"users",
+						"{{uid}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT Using Data File",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let word = pm.variables.replaceIn(\"{{$randomWord}}\").substring(0, 5);\r",
+							"let mail = pm.variables.replaceIn(\"{{$randomEmail}}\");\r",
+							"let dd = Math.random();\r",
+							"pm.variables.set(\"word\",word);\r",
+							"pm.environment.set(\"word\",word);\r",
+							"console.log(word);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);})\r",
+							"\r",
+							"\r",
+							"\r",
+							"pm.test(\"check status line\", function(){\r",
+							"    \r",
+							"    pm.expect(pm.response.status).to.eql(\"Created\");\r",
+							"   \r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "key",
+							"value": "x-api-key",
+							"type": "string"
+						},
+						{
+							"key": "value",
+							"value": "{{x-api-key}}",
+							"type": "string"
+						},
+						{
+							"key": "in",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/E:/API/PostMan/put_Data.json"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{Base}}/users",
+					"host": [
+						"{{Base}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TEST GET",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"test status code\" , function()\r",
+							"{\r",
+							"pm.response.to.have.status(200);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"test header value\" , function()\r",
+							"{\r",
+							"pm.response.to.have.header(\"content-type\",\"application/json; charset=utf-8\");\r",
+							"})\r",
+							"\r",
+							"pm.test(\"test response time\" , function()\r",
+							"{\r",
+							"pm.expect(pm.response.responseTime).to.be.below(6000);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"test page number value\",function()\r",
+							"{\r",
+							"pm.expect(pm.response.json().page).to.be.eql(1)\r",
+							"})\r",
+							"\r",
+							"pm.test(\"test page number value\",function()\r",
+							"{\r",
+							"pm.expect(pm.response.json().data[1].id).to.be.eql(2)\r",
+							"})\r",
+							"\r",
+							"pm.test(\"test page number value\",function()\r",
+							"{\r",
+							"pm.expect(pm.response.json().data[1].email).to.be.contain(\"janet\")\r",
+							"})\r",
+							"\r",
+							"pm.test(\"test page number format\",function()\r",
+							"{\r",
+							"pm.expect(pm.response.json().data[1].id).to.be.a('number')\r",
+							"})\r",
+							"\r",
+							"pm.test(\"data format\",function()\r",
+							"{\r",
+							"pm.expect(pm.response.json().data).to.be.a('array')\r",
+							"})\r",
+							"\r",
+							"let data = pm.response.json().data;\r",
+							"console.log(data.length);\r",
+							"for(let i=0; i<data.length; i++)\r",
+							"{\r",
+							"    pm.test(\"first name format\",function()\r",
+							"    {\r",
+							"        pm.expect(pm.response.json().data[i].first_name).to.be.a('string')\r",
+							"    })\r",
+							"\r",
+							"   if(pm.response.json().data[i].first_name==\"George\")\r",
+							"        {\r",
+							"            console.log(\"expected name found\");\r",
+							"             \r",
+							"       \r",
+							"\r",
+							"        console.log(pm.response.json().data[i].first_name);\r",
+							"        break;\r",
+							" }\r",
+							"\r",
+							"}\r",
+							"\r",
+							"\r",
+							"let userIds = pm.response.json().data.map(data => data.id);\r",
+							"pm.environment.set(\"userIds\", JSON.stringify(userIds));\r",
+							"\r",
+							"console.log(\"Captured IDs:\", userIds);\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{Base}}/users?page={{page}}",
+					"host": [
+						"{{Base}}"
+					],
+					"path": [
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "{{page}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "OPTIONS",
+				"header": [],
+				"url": {
+					"raw": "{{Base}}/users?page={{page}}",
+					"host": [
+						"{{Base}}"
+					],
+					"path": [
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "{{page}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get USer with ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);})\r",
+							"\r",
+							"  let data = pm.response.json();\r",
+							"  for(i=0;i<data.length;i++)\r",
+							"  {\r",
+							"  console.log(\"Book \" + i +  \":      \"  + data[i].title);  }"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://fakestoreapi.com/products/",
+					"protocol": "https",
+					"host": [
+						"fakestoreapi",
+						"com"
+					],
+					"path": [
+						"products",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BaseURL",
+			"value": ""
+		},
+		{
+			"key": "x-api-key",
+			"value": ""
+		},
+		{
+			"key": "uid",
+			"value": ""
+		},
+		{
+			"key": "junk",
+			"value": ""
+		}
+	]
+}
